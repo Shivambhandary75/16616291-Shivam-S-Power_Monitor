@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit-2 CNC Power & Energy Monitor</title>
+  <title>CNC Power & Energy Monitor</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div>
-      <h1>Unit-2 CNC Power Monitor</h1>
+      <h1>CNC Power Monitor</h1>
       <p class="sub">12 machines · 3 cells · LAN-only</p>
     </div>
     <div id="userBox" class="userbox hidden">
@@ -20,17 +20,30 @@
   </header>
 
   <main>
-    <section id="loginCard" class="card narrow">
-      <h2>Sign in</h2>
-      <p class="muted">Enter your 4-digit PIN. Users: Ramesh/Anitha 1111/2222 (supervisor), Meenakshi 3333 (maintenance), Kavitha 4444 (manager), Prakash 5555 (IT admin).</p>
-      <form id="loginForm" class="row">
-        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="off" required />
-        <button class="btn primary" type="submit">Sign in</button>
-      </form>
-      <p id="loginError" class="error"></p>
+    <section id="loginCard" class="login-card">
+      <div class="login-main">
+        <span class="login-kicker">Unit-2 · LAN-only</span>
+        <h2 class="login-title">CNC Power &amp; Energy Monitor</h2>
+        <p class="login-lead">Sign in with your 4-digit plant PIN. Everyone sees the same plant data; your role controls what you can change.</p>
+        <form id="loginForm" class="login-form">
+          <label class="login-label" for="pinInput">Plant PIN</label>
+          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" autofocus required />
+          <button class="btn primary login-btn" type="submit">Sign in</button>
+          <p id="loginError" class="error" role="alert"></p>
+        </form>
+      </div>
+      <aside class="login-users">
+        <div class="login-users-head">Plant accounts (demo)</div>
+        <div class="account-row"><span class="acct-name">Ramesh / Anitha</span><span class="acct-role">Supervisor</span><span class="acct-pin">1111 / 2222</span></div>
+        <div class="account-row"><span class="acct-name">Meenakshi</span><span class="acct-role">Maintenance</span><span class="acct-pin">3333</span></div>
+        <div class="account-row"><span class="acct-name">Kavitha</span><span class="acct-role">Manager</span><span class="acct-pin">4444</span></div>
+        <div class="account-row"><span class="acct-name">Prakash</span><span class="acct-role">IT Admin</span><span class="acct-pin">5555</span></div>
+        <p class="login-foot">Supervisor: acknowledge alerts with RCA · Maintenance: corrections &amp; meter mappings · Manager: read-only reports · IT Admin: full access.</p>
+      </aside>
     </section>
 
     <div id="app" class="hidden">
+      <div id="roleBanner" class="role-banner"></div>
       <nav class="tabs">
         <button class="tab active" data-tab="live">Live &amp; Alerts</button>
         <button class="tab" data-tab="shift">Shift Report</button>

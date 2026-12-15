@@ -2,6 +2,12 @@
 const state = { token: localStorage.getItem("pm_token") || null, user: null };
 const ACK_ROLES = ["supervisor", "maintenance", "it_admin"];
 const ADMIN_ROLES = ["maintenance", "it_admin"];
+const ROLE_INFO = {
+  supervisor: { label: "Supervisor", desc: "View live plant & reports; acknowledge alerts and save RCA notes." },
+  maintenance: { label: "Maintenance", desc: "View everything; acknowledge alerts; add corrections and meter mappings." },
+  manager: { label: "Manager", desc: "Read-only access to live plant, alerts and shift/week reports." },
+  it_admin: { label: "IT Admin", desc: "Full access including corrections and meter mappings." },
+};
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -47,10 +53,19 @@ async function afterLogin(user) {
   $("#loginCard").classList.add("hidden");
   $("#app").classList.remove("hidden");
   $("#userBox").classList.remove("hidden");
-  $("#userLabel").textContent = `${user.name} · ${user.role}`;
+  const info = ROLE_INFO[user.role] || { label: user.role, desc: "" };
+  $("#userLabel").textContent = `${user.name} · ${info.label}`;
+  $("#roleBanner").innerHTML = `<strong>${esc(user.name)}</strong> <span class="badge">${esc(info.label)}</span> — ${esc(info.desc)}`;
   const isAdmin = ADMIN_ROLES.includes(user.role);
+  $('.tab[data-tab="admin"]').classList.toggle("hidden", !isAdmin);
   $("#correctionForm").style.display = isAdmin ? "flex" : "none";
   $("#mappingForm").style.display = isAdmin ? "flex" : "none";
+  if (!isAdmin) {
+    $$(".tab").forEach((t) => t.classList.remove("active"));
+    $('.tab[data-tab="live"]').classList.add("active");
+    ["shift", "week", "admin"].forEach((name) => $("#tab-" + name).classList.add("hidden"));
+    $("#tab-live").classList.remove("hidden");
+  }
   populateMachineSelects();
   await Promise.all([loadOverview(), loadAlerts()]);
   if (isAdmin) await Promise.all([loadCorrections(), loadMappings()]);
@@ -322,6 +337,7 @@ function bindEvents() {
   $("#loadShiftBtn").addEventListener("click", loadShiftReport);
   $("#loadWeekBtn").addEventListener("click", loadWeekReport);
   $$(".tab").forEach((tab) => tab.addEventListener("click", async () => {
+    if (tab.dataset.tab === "admin" && !(state.user && ADMIN_ROLES.includes(state.user.role))) return;
     $$(".tab").forEach((t) => t.classList.remove("active"));
     tab.classList.add("active");
     ["live", "shift", "week", "admin"].forEach((name) =>
