@@ -3,7 +3,7 @@
 This file logs raw prompts as instructed by the brief, including the initial prompt
 and any failed/iterative attempts. No API keys are included here.
 
-## Prompt 1 — 2026-12-15 (user message / initial task)
+## Prompt 1 — 2026-12-15 (user message)
 
 ```text
 abishek sivanadam <mr.abishek0401@gmail.com>
@@ -113,7 +113,7 @@ how to eahc of these
 should I dor it under my project itrslef
 ```
 
-## Prompt 5 — 2026-12-15 (user message; terminal output showed push success)
+## Prompt 5 — 2026-12-15 (user message)
 
 ```text
  git config --global credential.helper store
@@ -138,23 +138,161 @@ now continnue with project and keep on pushing every 2 minutes and wrap up the e
 ## Prompt 7 — 2026-12-15 (user message)
 
 ```text
-can u impropve the ui even more just keep it pure black and white dont give any other color just keep black and white itself
+how to provide u the gtuhub push access let me know that fast
 ```
 
 ## Prompt 8 — 2026-12-15 (user message)
+
+```text
+have u used db or hardcode
+```
+
+## Prompt 9 — 2026-12-15 (user message)
+
+```text
+where can I run and see my project now >>
+```
+
+## Prompt 10 — 2026-12-15 (user message)
+
+```text
+where can I see the stored db values
+```
+
+## Prompt 11 — 2026-12-15 (user message)
+
+```text
+where can I see stored values
+```
+
+## Prompt 12 — 2026-12-15 (user message)
+
+```text
+SQLite-3.54 power_monitor.db-> .tables
+SELECT packet_id, meter_id, ts_utc, kw, kwh_total, is_fault FROM raw_telemetry ORDER BY ts_utc;
+SELECT id, alert_type, meter_id, status, rca_note FROM alerts;
+SELECT * FROM meter_assignments;
+SELECT * FROM machines;
+name
+----
+```
+
+## Prompt 13 — 2026-12-15 (user message)
+
+```text
+SQLite-3.54 power_monitor.db-> .databases
+.tables
+main: /home/shivam/projects/amitProject/16616291-Shivam-S-Power_Monitor/data/power_monitor.db r/w
+```
+
+## Prompt 14 — 2026-12-15 (user message)
+
+```text
+SQLite-3.54 power_monitor.db-> SELECT packet_id, meter_id, ts_utc, kw, kwh_total, is_fault
+FROM raw_telemetry ORDER BY ts_utc;
+
+SELECT id, alert_type, meter_id, status, rca_note FROM alerts;
+
+SELECT * FROM meter_assignments;
+
+SELECT * FROM machines;
+packet_id  meter_id         ts_utc           kw    kwh_total  is_fault
+---------  --------  --------------------  ------  ---------  --------
+PKT-001    EM-01A    2026-11-10T00:30:00Z    0.85     1240.1         0
+PKT-003    EM-01A    2026-11-10T00:40:00Z     6.2    1241.15         0
+PKT-004    EM-01A    2026-11-10T00:45:00Z    17.5      1241.7         0
+PKT-005    EM-01A    2026-11-10T00:45:08Z     6.1    1241.72         0
+PKT-009    EM-05A    2026-11-10T04:00:00Z     9.2      510.4         0
+PKT-010    EM-05A    2026-11-10T04:15:00Z  -999.0                    1
+PKT-011    EM-05B    2026-11-10T04:35:00Z     8.9       0.45         0
+PKT-015    EM-06A    2026-11-10T08:15:00Z    11.0      818.6         0
+PKT-013    EM-06A    2026-11-10T08:25:00Z    11.4      820.5         0
+PKT-016    EM-09A    2026-11-10T12:20:00Z     8.4      400.0         0
+PKT-017    EM-09A    2026-11-10T12:40:00Z     8.6     402.83         0
+id  alert_type   meter_id  status  rca_note
+--  -----------  --------  ------  --------
+ 1  meter_fault  EM-05A    open
+id meter_id machine_id    valid_from_utc        valid_to_utc     ct_ratio                      note                      created_by         created_at
+-- -------- ---------- -------------------- -------------------- -------- ---------------------------------------------- ---------- ---------------------------
+ 1 EM-01A   M01        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+ 2 EM-02A   M02        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+ 3 EM-03A   M03        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+ 4 EM-04A   M04        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+ 5 EM-05A   M05        2020-01-01T00:00:00Z 2026-11-10T04:30:00Z      1.0 EM-05A on M05 until swap at 10:00 IST          seed       2026-12-15T09:40:28.018744Z
+ 6 EM-05B   M05        2026-11-10T04:30:00Z                           1.0 EM-05B replaces EM-05A on M05 at 10:00 IST (CT seed       2026-12-15T09:40:28.018744Z
+                                                                          ratio default 1.0)
+ 7 EM-06A   M06        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+ 8 EM-07A   M07        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+ 9 EM-08A   M08        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+10 EM-09A   M09        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+11 EM-10A   M10        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+12 EM-11A   M11        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+13 EM-12A   M12        2020-01-01T00:00:00Z                           1.0 Default meter assignment                       seed       2026-12-15T09:40:28.018744Z
+machine_id  cell   machine_type    rated_max_kw  off_kw  idle_max_kw
+----------  ----  ---------------  ------------  ------  -----------
+M01         C1    VMC-850                  15.0    0.15          1.8
+M02         C1    VMC-850                  15.0    0.15          1.8
+M03         C1    CNC Lathe                11.0     0.1          1.2
+M04         C1    CNC Lathe                11.0     0.1          1.2
+M05         C2    5-Axis Mill              22.0    0.2          2.5
+M06         C2    5-Axis Mill              22.0    0.2          2.5
+M07         C2    Surface Grinder           7.5     0.1          0.9
+M08         C2    Surface Grinder           7.5     0.1          0.9
+M09         C3    Boring Mill              18.5    0.2          2.2
+M10         C3    Boring Mill              18.5    0.2          2.2
+M11         C3    HMC-500                  18.5    0.2          2.2
+M12         C3    HMC-500                  18.5    0.2          2.2
+SQLite-3.54 power_monitor.db-> 
+are these proper now??
+```
+
+## Prompt 15 — 2026-12-15 (user message)
+
+```text
+are these all hardcdoed or ??
+```
+
+## Prompt 16 — 2026-12-15 (user message)
+
+```text
+how can I insert something and see that this is not hardcoded
+```
+
+## Prompt 17 — 2026-12-15 (user message)
+
+```text
+curl -s -X POST http://localhost:8080/api/ingest \
+  -H 'Content-Type: application/json' \
+  -d '[
+    {"packet_id":"DEMO-001","meter_id":"EM-02A","ts":"2026-11-10T06:00:00+05:30","kw":5.0,"kwh_total":200.0},
+    {"packet_id":"DEMO-002","meter_id":"EM-02A","ts":"2026-11-10T06:10:00+05:30","kw":5.0,"kwh_total":200.8333}
+  ]'
+❯ sqlite3 -header -column data/power_monitor.db \
+"SELECT packet_id, meter_id, ts_utc, kw, kwh_total, is_fault FROM raw_telemetry WHERE packet_id LIKE 'DEMO-%';"
+packet_id  meter_id  ts_utc  kw  kwh_total  is_fault
+---------  --------  ------  --  ---------  --------
+```
+
+## Prompt 18 — 2026-12-15 (user message)
+
+```text
+can u impropve the ui even more just keep it pure black and white dont give any other color just keep black and white itself
+```
+
+## Prompt 19 — 2026-12-15 (user message)
 
 ```text
 fix the sign i screen this looks scrambled
 and how do eahc of them inspite of having diffrrencr roles share same dashbaord
 ```
 
-## Prompt 9 — 2026-12-15 (user message)
+## Prompt 20 — 2026-12-15 (user message)
 
 ```text
 all of the roles have same tab value what to do??
 ```
 
-## Prompt 10 — 2026-12-15 (user message)
+## Prompt 21 — 2026-12-15 (user message)
 
 ```text
 based on below info give them these  tabs only in their respective dahsboard:
@@ -173,6 +311,51 @@ Current app matches this exactly:
 - Maintenance & IT Admin → 4 tabs
 
 Note: the shared report data is the same for all roles; only tabs and write actions differ, and the backend enforces write permissions (`403` otherwise).
+```
+
+## Prompt 22 — 2026-12-15 (user message)
+
+```text
+what else is remaining in the project
+```
+
+## Prompt 23 — 2026-12-15 (user message)
+
+```text
+can I deploy this
+```
+
+## Prompt 24 — 2026-12-15 (user message)
+
+```text
+how to actually test my application on web  like what can I do
+```
+
+## Prompt 25 — 2026-12-15 (user message)
+
+```text
+nothing to commit, working tree clean
+❯ python3 app.py
+Traceback (most recent call last):
+  File "/home/shivam/projects/amitProject/16616291-Shivam-S-Power_Monitor/app.py", line 390, in <module>
+    main()
+    ~~~~^^
+  File "/home/shivam/projects/amitProject/16616291-Shivam-S-Power_Monitor/app.py", line 379, in main
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+  File "/usr/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/usr/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/usr/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+```
+
+## Prompt 26 — 2026-12-15 (user message)
+
+```text
+log all of these into prompts.md
 ```
 
 ## Iteration log (assistant/tool work notes, for transparency)
@@ -195,3 +378,12 @@ Note: the shared report data is the same for all roles; only tabs and write acti
   `sample_feed.json`, logged in as Kavitha, verified shift A 3.52 kWh, shift B
   2.83 kWh with Normal/Peak split, and one grouped `meter_fault` alert for EM-05A.
 - Final git push succeeded after the candidate configured GitHub credential storage.
+
+- UI updates: strict black-and-white monochrome theme; redesigned sign-in card;
+  role-specific tab sets (Manager: Shift Report + Weekly Top 3; Supervisor: Live &
+  Alerts + Shift Report + Weekly Top 3; Maintenance/IT Admin: all 4 tabs), role
+  banner, stale-panel clearing on logout.
+- Added tests for trip heuristic and CT ratio scaling; full suite 21 tests OK;
+  static page assertion updated to new page heading; smoke test via curl verified.
+- Logged all subsequent user prompts (including DB/config, deployment, testing
+  questions and runtime errors) in chronological order above.
