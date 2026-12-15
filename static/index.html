@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit-2 CNC Power & Energy Monitor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Unit-2 CNC Power Monitor</h1>
+      <p class="sub">12 machines · 3 cells · LAN-only</p>
+    </div>
+    <div id="userBox" class="userbox hidden">
+      <span id="userLabel"></span>
+      <button id="refreshBtn" class="btn ghost">Refresh</button>
+      <button id="logoutBtn" class="btn ghost">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginCard" class="card narrow">
+      <h2>Sign in</h2>
+      <p class="muted">Enter your 4-digit PIN. Users: Ramesh/Anitha 1111/2222 (supervisor), Meenakshi 3333 (maintenance), Kavitha 4444 (manager), Prakash 5555 (IT admin).</p>
+      <form id="loginForm" class="row">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="off" required />
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </section>
+
+    <div id="app" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="live">Live &amp; Alerts</button>
+        <button class="tab" data-tab="shift">Shift Report</button>
+        <button class="tab" data-tab="week">Weekly Top 3</button>
+        <button class="tab" data-tab="admin">Ledger &amp; Meters</button>
+      </nav>
+
+      <section id="tab-live">
+        <div class="section-head">
+          <h2>Live machine states</h2>
+          <div class="legend">
+            <span class="pill cutting">Cutting</span>
+            <span class="pill idle">Idle</span>
+            <span class="pill off">Off</span>
+            <span class="pill fault">Unknown/Fault</span>
+          </div>
+        </div>
+        <div id="machineGrid" class="grid"></div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Alerts</h2>
+            <label class="small"><input type="checkbox" id="showAllAlerts" /> show acknowledged</label>
+          </div>
+          <div id="alertsList"></div>
+        </div>
+      </section>
+
+      <section id="tab-shift" class="hidden">
+        <div class="card">
+          <div class="row wrap controls">
+            <label>Date <input type="date" id="shiftDate" value="2026-11-10" /></label>
+            <label>Shift
+              <select id="shiftSelect">
+                <option value="A">A (06:00–14:00)</option>
+                <option value="B">B (14:00–22:00)</option>
+                <option value="C" selected>C (22:00–06:00)</option>
+              </select>
+            </label>
+            <button id="loadShiftBtn" class="btn primary">Load shift report</button>
+          </div>
+          <p class="muted small">Note: EM-09A's 17:50–18:10 interval is in shift A; 21:50–22:10 crosses shift B/C and Peak/Off-Peak.</p>
+        </div>
+        <div id="shiftReport"></div>
+      </section>
+
+      <section id="tab-week" class="hidden">
+        <div class="card">
+          <div class="row wrap controls">
+            <label>Week start <input type="date" id="weekStart" value="2026-11-10" /></label>
+            <button id="loadWeekBtn" class="btn primary">Load 7-day report</button>
+          </div>
+        </div>
+        <div id="weekReport"></div>
+      </section>
+
+      <section id="tab-admin" class="hidden">
+        <div class="card">
+          <h2>Manual corrections ledger</h2>
+          <p class="muted small">Stored separately with who and why; folded into shift reports as labelled adjustments. Raw telemetry stays immutable.</p>
+          <form id="correctionForm" class="row wrap">
+            <select id="corrMachine"></select>
+            <input id="corrDate" type="date" value="2026-11-10" required />
+            <select id="corrShift"><option>A</option><option>B</option><option selected>C</option></select>
+            <input id="corrKwh" type="number" step="0.001" placeholder="Δ kWh" required />
+            <input id="corrCost" type="number" step="0.01" placeholder="Δ ₹" required />
+            <input id="corrReason" type="text" placeholder="Reason (required)" required />
+            <button class="btn primary" type="submit">Add correction</button>
+          </form>
+          <p id="corrMsg" class="small"></p>
+          <div id="correctionsList"></div>
+        </div>
+        <div class="card">
+          <h2>Meter ↔ machine mappings (time-bounded)</h2>
+          <form id="mappingForm" class="row wrap">
+            <input id="mapMeter" placeholder="meter_id e.g. EM-05B" required />
+            <select id="mapMachine"></select>
+            <label class="small">From <input id="mapFrom" type="text" value="2026-11-10T10:00:00+05:30" required /></label>
+            <label class="small">To (optional) <input id="mapTo" type="text" placeholder="open-ended" /></label>
+            <input id="mapRatio" type="number" step="0.01" value="1.0" title="CT ratio" style="width:90px" />
+            <input id="mapNote" placeholder="Note" />
+            <button class="btn primary" type="submit">Add mapping</button>
+          </form>
+          <p id="mapMsg" class="small"></p>
+          <div id="mappingsList"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
