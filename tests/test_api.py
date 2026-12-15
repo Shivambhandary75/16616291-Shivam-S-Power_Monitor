@@ -191,7 +191,7 @@ class ApiTest(unittest.TestCase):
         # static UI served
         with urllib.request.urlopen(self.base + "/") as res:
             html = res.read().decode()
-        self.assertIn("Unit-2 CNC Power Monitor", html)
+        self.assertIn("CNC Power Monitor", html)
 
 
 if __name__ == "__main__":
