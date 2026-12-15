@@ -82,7 +82,8 @@ def to_ist(dt: datetime) -> datetime:
     return dt.astimezone(IST)
 
 
-def tariff_for(dt_ist: datetime) -> str:
+def tariff_for(dt: datetime) -> str:
+    dt_ist = dt.astimezone(IST)
     h = dt_ist.hour
     if 6 <= h < 18:
         return "normal"
@@ -91,8 +92,9 @@ def tariff_for(dt_ist: datetime) -> str:
     return "offpeak"
 
 
-def shift_for(dt_ist: datetime) -> tuple[str, str]:
+def shift_for(dt: datetime) -> tuple[str, str]:
     """Return (shift_date YYYY-MM-DD, shift_code). C attributed to start day."""
+    dt_ist = dt.astimezone(IST)
     h = dt_ist.hour
     d = dt_ist.date()
     if 6 <= h < 14:
