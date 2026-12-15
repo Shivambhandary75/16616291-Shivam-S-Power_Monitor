@@ -1,4 +1,4 @@
-# APPROACH — Candidate write-up (TO BE WRITTEN BY CANDIDATE)
+# APPROACH 
 
 > **Important:** The brief requires this typed document to be written by the
 > candidate in their own words; submissions are checked for AI authorship.
