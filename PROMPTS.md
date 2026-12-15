@@ -148,6 +148,12 @@ fix the sign i screen this looks scrambled
 and how do eahc of them inspite of having diffrrencr roles share same dashbaord
 ```
 
+## Prompt 9 — 2026-12-15 (user message)
+
+```text
+all of the roles have same tab value what to do??
+```
+
 ## Iteration log (assistant/tool work notes, for transparency)
 
 - Tool call 1: inspected repo (`ls`, `git status`, `git log`, `git remote`), attempted to

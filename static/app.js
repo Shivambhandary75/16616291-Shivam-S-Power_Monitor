@@ -3,10 +3,16 @@ const state = { token: localStorage.getItem("pm_token") || null, user: null };
 const ACK_ROLES = ["supervisor", "maintenance", "it_admin"];
 const ADMIN_ROLES = ["maintenance", "it_admin"];
 const ROLE_INFO = {
-  supervisor: { label: "Supervisor", desc: "View live plant & reports; acknowledge alerts and save RCA notes." },
-  maintenance: { label: "Maintenance", desc: "View everything; acknowledge alerts; add corrections and meter mappings." },
-  manager: { label: "Manager", desc: "Read-only access to live plant, alerts and shift/week reports." },
+  supervisor: { label: "Supervisor", desc: "Live plant, alerts (acknowledge + RCA) and shift/week reports." },
+  maintenance: { label: "Maintenance", desc: "Everything in Supervisor, plus corrections and meter mappings." },
+  manager: { label: "Manager", desc: "Read-only shift and weekly reports; no alert acknowledgement or admin tabs." },
   it_admin: { label: "IT Admin", desc: "Full access including corrections and meter mappings." },
+};
+const ROLE_TABS = {
+  supervisor: ["live", "shift", "week"],
+  maintenance: ["live", "shift", "week", "admin"],
+  manager: ["shift", "week"],
+  it_admin: ["live", "shift", "week", "admin"],
 };
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -48,27 +54,35 @@ function logoutLocal() {
   $("#loginCard").classList.remove("hidden");
 }
 
+async function activateTab(name) {
+  const allowed = ROLE_TABS[state.user && state.user.role] || ["live"];
+  if (!allowed.includes(name)) return;
+  if (name === "admin" && !ADMIN_ROLES.includes(state.user.role)) return;
+  $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+  ["live", "shift", "week", "admin"].forEach((n) =>
+    $("#tab-" + n).classList.toggle("hidden", n !== name));
+  if (name === "shift" && !$("#shiftReport").innerHTML) await loadShiftReport();
+  if (name === "week" && !$("#weekReport").innerHTML) await loadWeekReport();
+  if (name === "admin") await Promise.all([loadCorrections(), loadMappings()]);
+}
+
 async function afterLogin(user) {
   state.user = user;
   $("#loginCard").classList.add("hidden");
   $("#app").classList.remove("hidden");
   $("#userBox").classList.remove("hidden");
   const info = ROLE_INFO[user.role] || { label: user.role, desc: "" };
+  const allowedTabs = ROLE_TABS[user.role] || ["live"];
   $("#userLabel").textContent = `${user.name} · ${info.label}`;
-  $("#roleBanner").innerHTML = `<strong>${esc(user.name)}</strong> <span class="badge">${esc(info.label)}</span> — ${esc(info.desc)}`;
+  $("#roleBanner").innerHTML = `<strong>${esc(user.name)}</strong> <span class="badge">${esc(info.label)}</span> — ${esc(info.desc)} <span class="role-tabs">Tabs: ${allowedTabs.map((t) => esc(t)).join(" · ")}</span>`;
+  $$(".tab").forEach((t) => t.classList.toggle("hidden", !allowedTabs.includes(t.dataset.tab)));
   const isAdmin = ADMIN_ROLES.includes(user.role);
-  $('.tab[data-tab="admin"]').classList.toggle("hidden", !isAdmin);
   $("#correctionForm").style.display = isAdmin ? "flex" : "none";
   $("#mappingForm").style.display = isAdmin ? "flex" : "none";
-  if (!isAdmin) {
-    $$(".tab").forEach((t) => t.classList.remove("active"));
-    $('.tab[data-tab="live"]').classList.add("active");
-    ["shift", "week", "admin"].forEach((name) => $("#tab-" + name).classList.add("hidden"));
-    $("#tab-live").classList.remove("hidden");
-  }
   populateMachineSelects();
-  await Promise.all([loadOverview(), loadAlerts()]);
+  if (allowedTabs.includes("live")) await Promise.all([loadOverview(), loadAlerts()]);
   if (isAdmin) await Promise.all([loadCorrections(), loadMappings()]);
+  await activateTab(allowedTabs.includes("live") ? "live" : allowedTabs[0]);
 }
 
 function renderMachines(data) {
@@ -337,16 +351,7 @@ function bindEvents() {
   $("#loadShiftBtn").addEventListener("click", loadShiftReport);
   $("#loadWeekBtn").addEventListener("click", loadWeekReport);
   $$(".tab").forEach((tab) => tab.addEventListener("click", async () => {
-    if (tab.dataset.tab === "admin" && !(state.user && ADMIN_ROLES.includes(state.user.role))) return;
-    $$(".tab").forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    ["live", "shift", "week", "admin"].forEach((name) =>
-      $("#tab-" + name).classList.toggle("hidden", name !== tab.dataset.tab));
-    if (tab.dataset.tab === "shift" && !$("#shiftReport").innerHTML) await loadShiftReport();
-    if (tab.dataset.tab === "week" && !$("#weekReport").innerHTML) await loadWeekReport();
-    if (tab.dataset.tab === "admin" && state.user && ADMIN_ROLES.includes(state.user.role)) {
-      await Promise.all([loadCorrections(), loadMappings()]);
-    }
+    await activateTab(tab.dataset.tab);
   }));
   $("#correctionForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();

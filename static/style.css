@@ -162,6 +162,16 @@ p { margin: 6px 0; }
 }
 .role-banner strong { color: var(--white); }
 .role-banner .badge { background: var(--white); color: var(--black); font-weight: 800; }
+.role-tabs {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-left: 1px solid var(--line);
+  padding-left: 8px;
+}
 @media (max-width: 760px) {
   .login-card { grid-template-columns: 1fr; margin: 20px auto; }
   .login-main { border-right: none; border-bottom: 1px solid var(--line); padding: 26px 20px; }
