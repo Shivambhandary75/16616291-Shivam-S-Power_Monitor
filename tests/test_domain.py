@@ -204,6 +204,32 @@ class DomainTest(unittest.TestCase):
         self.assertEqual(again["rca_note"], "operator left coolant pump on during tea break")
         self.assertEqual(again["status"], "acknowledged")
 
+    def test_cutting_to_off_emits_trip_suspected(self):
+        self.feed([
+            self.pkt("T1", "EM-01A", "2026-11-10T08:00:00+05:30", 6.00, 10.00),
+            self.pkt("T2", "EM-01A", "2026-11-10T08:05:00+05:30", 0.05, 10.10),
+        ])
+        alerts = [dict(r) for r in self.conn.execute(
+            "SELECT * FROM alerts WHERE alert_type='trip_suspected'")]
+        self.assertEqual(len(alerts), 1)
+        self.assertEqual(alerts[0]["machine_id"], "M01")
+
+    def test_ct_ratio_scales_power_and_odometer(self):
+        # Historical assignment EM-99A for M01 before the default 2020 start.
+        self.conn.execute(
+            "INSERT INTO meter_assignments(meter_id, machine_id, valid_from_utc, valid_to_utc,"
+            " ct_ratio, note, created_by, created_at) VALUES"
+            " ('EM-99A','M01','2019-01-01T00:00:00Z','2020-01-01T00:00:00Z',2.0,'CT test','test','2019-01-01T00:00:00Z')"
+        )
+        self.feed([
+            self.pkt("K1", "EM-99A", "2019-06-01T10:00:00+05:30", 3.00, 100.00),
+            self.pkt("K2", "EM-99A", "2019-06-01T10:10:00+05:30", 3.00, 100.50),
+        ])
+        segs = domain.compute_intervals(self.conn)
+        self.assertEqual(len(segs), 1)
+        self.assertAlmostEqual(segs[0]["kwh"], 1.0, places=6)  # 0.50 delta * 2.0 CT ratio
+        self.assertAlmostEqual(segs[0]["avg_kw"], 6.0, places=6)
+
     def test_idle_under_15_min_no_alert(self):
         self.feed([
             self.pkt("J1", "EM-02A", "2026-11-10T08:00:00+05:30", 0.80, 10.00),

@@ -140,3 +140,11 @@
   after repair.** Direct `fromisoformat('2026-1110T...')` raises ValueError; added a
   narrow regex repair for `YYYY-MMDD` before parsing, plus explicit IST assumption
   for naive timestamps, then tested UTC/IST equivalence.
+- **I mislabelled the 17:50–18:10 sample as shift A.** Shift A is 06:00–14:00; 17:50
+  is shift B (14:00–22:00). The test `test_sample_shift_report_totals` failed with
+  3.52 vs 6.35 kWh, exposing that M09's 2.83 kWh belongs in shift B. Updated tests
+  and dashboard note; verified shift A = 3.52 kWh (M01+M06), shift B = 2.83 kWh (M09).
+- **Timezone helper bug caught by tests.** `shift_for`/`tariff_for` originally assumed
+  their input was already IST, so passing a UTC-aware datetime gave wrong shifts.
+  Fixed both helpers to call `.astimezone(IST)` internally; tests pass for
+  `00:30+05:30` -> previous-day C and `18:30Z` -> next-day 00:00 IST -> previous-day C.

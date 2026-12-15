@@ -79,9 +79,61 @@ follow the above instaructions and help accordingly
 Attached file: `/home/shivam/Downloads/Q4 Power Monitor Candidate Brief.pdf`
 ```
 
-## Additional user prompts
+## Prompt 2 — 2026-12-15 (user message)
 
-(None yet — append every new prompt verbatim here in chronological order.)
+```text
+I was told to push every 2 minustes atleast as per the guidelines
+
+how long might this take??
+```
+
+## Prompt 3 — 2026-12-15 (user message)
+
+```text
+how to provide gitub credentials to u so that u can push chnages with commit mesages as well 
+after u doany chnage the freqewuncy mus tbe evevry 2 minutes
+```
+
+## Prompt 4 — 2026-12-15 (user message)
+
+```text
+cd /home/shivam/projects/amitProject/16616291-Shivam-S-Power_Monitor
+git config --global credential.helper store
+git push origin main
+# Username: Shivambhandary75
+# Password: paste the PAT (not your GitHub password)
+how to eahc of these
+
+cd /home/shivam/projects/amitProject/16616291-Shivam-S-Power_Monitor
+git config --global credential.helper store
+git push origin main
+# Username: Shivambhandary75
+# Password: paste the PAT (not your GitHub password)
+how to eahc of these
+should I dor it under my project itrslef
+```
+
+## Prompt 5 — 2026-12-15 (user message; terminal output showed push success)
+
+```text
+ git config --global credential.helper store
+git push origin main
+Enumerating objects: 23, done.
+Counting objects: 100% (23/23), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (21/21), done.
+Writing objects: 100% (22/22), 37.08 KiB | 12.36 MiB/s, done.
+Total 22 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), done.
+To https://github.com/Shivambhandary75/16616291-Shivam-S-Power_Monitor.git
+   c717738..3440090  main -> main
+```
+
+## Prompt 6 — 2026-12-15 (user message)
+
+```text
+now continnue with project and keep on pushing every 2 minutes and wrap up the entire project contunue from whwre u stoppped btw how much time will the entire project take
+```
 
 ## Iteration log (assistant/tool work notes, for transparency)
 
@@ -94,3 +146,12 @@ Attached file: `/home/shivam/Downloads/Q4 Power Monitor Candidate Brief.pdf`
 - Note: the sample feed in the PDF contains `//` comments, trailing commas and a
   malformed timestamp, so a cleaned JSON sample file is committed separately and
   the parser also repairs the `YYYY-MMDD` timestamp shape.
+- Test run 1 (`python3 -m unittest discover -s tests -v`): 4 failures caught two
+  mistakes — `shift_for`/`tariff_for` did not convert a UTC-aware input back to IST,
+  and I had initially assumed the 17:50–18:10 sample interval was in shift A when
+  shift A is 06:00–14:00 (17:50 belongs to shift B). Fixed timezone conversion,
+  corrected tests/UI text, re-ran: 19 tests OK.
+- Smoke test: started `PORT=8099 python3 app.py` with a temporary DB, posted
+  `sample_feed.json`, logged in as Kavitha, verified shift A 3.52 kWh, shift B
+  2.83 kWh with Normal/Peak split, and one grouped `meter_fault` alert for EM-05A.
+- Final git push succeeded after the candidate configured GitHub credential storage.
