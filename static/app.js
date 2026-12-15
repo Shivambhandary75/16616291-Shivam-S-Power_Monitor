@@ -52,6 +52,12 @@ function logoutLocal() {
   $("#app").classList.add("hidden");
   $("#userBox").classList.add("hidden");
   $("#loginCard").classList.remove("hidden");
+  // Clear rendered panels so the next role never sees stale content.
+  ["#machineGrid", "#alertsList", "#shiftReport", "#weekReport",
+   "#correctionsList", "#mappingsList", "#corrMsg", "#mapMsg"].forEach((sel) => {
+    const el = $(sel);
+    if (el) el.innerHTML = "";
+  });
 }
 
 async function activateTab(name) {

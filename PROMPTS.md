@@ -154,6 +154,27 @@ and how do eahc of them inspite of having diffrrencr roles share same dashbaord
 all of the roles have same tab value what to do??
 ```
 
+## Prompt 10 — 2026-12-15 (user message)
+
+```text
+based on below info give them these  tabs only in their respective dahsboard:
+The PDF doesn't spell out tab-by-tab permissions, but by role responsibilities the sensible mapping (and what's implemented) is:
+
+| Role / User | Tabs | Why |
+|---|---|---|
+| **Manager — Kavitha (4444)** | Shift Report, Weekly Top 3 | She asks for trustworthy per-shift/per-cell kWh, ToD cost, idle waste, top 3 — reports only, read-only. |
+| **Supervisor — Ramesh/Anitha (1111/2222)** | Live & Alerts, Shift Report, Weekly Top 3 | Ramesh wants machine Cutting/Idle/Off states, idle/trip alerts, and acknowledge + RCA. |
+| **Maintenance — Meenakshi (3333)** | Live & Alerts, Shift Report, Weekly Top 3, Ledger & Meters | She owns meter faults, meter swaps/CT mapping, and corrections ledger. |
+| **IT Admin — Prakash (5555)** | All 4 tabs | Platform admin: full access including meter assignments/corrections. |
+
+Current app matches this exactly:
+- Manager → 2 tabs
+- Supervisor → 3 tabs
+- Maintenance & IT Admin → 4 tabs
+
+Note: the shared report data is the same for all roles; only tabs and write actions differ, and the backend enforces write permissions (`403` otherwise).
+```
+
 ## Iteration log (assistant/tool work notes, for transparency)
 
 - Tool call 1: inspected repo (`ls`, `git status`, `git log`, `git remote`), attempted to

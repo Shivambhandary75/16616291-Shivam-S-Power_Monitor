@@ -35,12 +35,12 @@ curl -s -X POST http://localhost:8080/api/ingest \
 Expected ingest response: `accepted: 11, duplicates: 1, faults: 1, invalid: 0`.
 Then open **http://localhost:8080** in a browser and sign in with a PIN:
 
-| User | PIN | Role | Can do |
-|---|---|---|---|
-| Ramesh / Anitha | `1111` / `2222` | supervisor | view, acknowledge alerts + save RCA |
-| Meenakshi | `3333` | maintenance | + corrections, meter mappings |
-| Kavitha | `4444` | manager | view reports/alerts |
-| Prakash | `5555` | it_admin | full admin |
+| User | PIN | Role | Dashboard tabs | Can do |
+|---|---|---|---|---|
+| Kavitha | `4444` | manager | Shift Report, Weekly Top 3 | read-only reports |
+| Ramesh / Anitha | `1111` / `2222` | supervisor | Live & Alerts, Shift Report, Weekly Top 3 | acknowledge alerts + save RCA |
+| Meenakshi | `3333` | maintenance | Live & Alerts, Shift Report, Weekly Top 3, Ledger & Meters | + corrections, meter mappings |
+| Prakash | `5555` | it_admin | all 4 tabs | full admin |
 
 > The sample data is dated **2026-11-10**. In the Shift Report tab choose
 > `2026-11-10`; Shift A totals **3.52 kWh** (M01 + M06), Shift B totals **2.83 kWh**
